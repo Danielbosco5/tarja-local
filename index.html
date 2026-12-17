@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Oculte dados em capturas de tela antes de anexá-las a um relatório de pentest.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>Tarja Local · Daniel Bosco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="motor.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <nav><a href="https://github.com/Danielbosco5#pentest"><span aria-hidden="true" class="logo"></span>Daniel Bosco</a><a href="https://github.com/Danielbosco5/tarja-local">Código no GitHub ↗</a></nav>
+    <div class="heading">
+      <div>
+        <small>Privacidade</small>
+        <h1>Tarja Local</h1>
+        <p>Oculte dados em capturas de tela antes de anexá-las a um relatório de pentest.</p>
+      </div>
+      <button type="button" id="exportar" class="primary" disabled>Baixar PNG ↓</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="strip">
+    <div class="row">
+      <input type="file" accept="image/png,image/jpeg,image/webp" id="imagem" hidden>
+      <button id="abrir" class="dark">Abrir imagem</button>
+      <button id="exemplo">Usar exemplo</button>
+    </div>
+    <p id="status" role="status"></p>
+  </div>
+  <section class="panel">
+    <div class="row spread">
+      <h2>Arraste para criar uma tarja</h2>
+      <div class="row">
+        <button id="desfazer">Desfazer</button>
+        <button id="refazer">Refazer</button>
+      </div>
+    </div>
+    <div class="bancada"><canvas id="tela" aria-label="Prévia da imagem com as tarjas aplicadas"></canvas></div>
+    <p class="note" id="resumo"></p>
+  </section>
+  <details><summary>Como usar e conferir o resultado</summary>
+    <p>Abra um PNG, JPEG ou WebP e arraste sobre cada área sensível. Use Desfazer e Refazer para ajustar a seleção. Verifique todas as bordas antes de baixar. O PNG é renderizado em uma nova superfície com retângulos pretos opacos sobre os pixels selecionados.</p>
+  </details>
+</main>
+<footer><span>Processamento local · Sem envio dos arquivos</span><a href="https://github.com/Danielbosco5/tarja-local#como-usar">Documentação ↗</a></footer>
+</body>
+</html>
